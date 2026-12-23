@@ -220,8 +220,7 @@ function recipe(i){
   <h2>Ingredients <button id="reset" type="button">Clear ticks</button></h2>${ingHTML(r,li)}
   <h2>Steps</h2><ul class="list steps">${li(r.steps,'s',true)}</ul>
   <p class="tip">${palHTML('dog',i,'tdog flipx')}<b>Tip.</b> ${esc(r.tip)}</p>
-  <nav class="nav"><a href="#${prev.id}">← ${esc(prev.dish)}</a><a href="#">All months</a><a href="#${next.id}">${esc(next.dish)} →</a></nav>
-  <p class="foot">Our home recipe. Unlocked months and ticks are saved on this phone only.</p>`;
+  <nav class="nav"><a href="#${prev.id}">← ${esc(prev.dish)}</a><a href="#">All months</a><a href="#${next.id}">${esc(next.dish)} →</a></nav>`;
   const hp=app.querySelector('.hpen');hp.dataset.delay=450;hp.dataset.hello=HELLO.pen[i];app.querySelector('.tdog').dataset.hello=HELLO.dog[i];wirePals(app);
   const steps=[...app.querySelectorAll('.steps input')];
   app.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',()=>{done=[...app.querySelectorAll('input:checked')].map(x=>x.dataset.k);save(k,done);if(c.checked&&c.closest('.steps')&&steps.every(x=>x.checked))party(i)}));
