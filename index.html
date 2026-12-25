@@ -197,7 +197,7 @@ const dsvg=r=>r.svg.replace('<svg ','<svg class="d" ');
 function index(){
   document.title='2027 at Cafe Laur';
   const n=R.filter(r=>U.includes(r.id)).length;
-  app.innerHTML=`<p class="sub" style="margin-top:8px">Hi Matt! Welcome to our Korean Kitchen presented by Cafe Laur 🙂 I'm excited to cook through 2027 with you, starting with some of my favorite Korean dishes!</p><div class="prog"><span>${n} of 12 unlocked</span><span class="barw"><span class="bar"><i style="width:${n/12*100}%"></i></span>${palHTML('dog',nowMonth(),'rdog','Our dachshund')}</span></div><ul class="grid">`+R.map(r=>U.includes(r.id)
+  app.innerHTML=`<p class="sub" style="margin-top:8px">Hi Matt! Your table at Cafe Laur is booked for all of 2027 🙂 On the menu: twelve of my favorite Korean dishes, cooked together, one month at a time.</p><div class="prog"><span>${n} of 12 unlocked</span><span class="barw"><span class="bar"><i style="width:${n/12*100}%"></i></span>${palHTML('dog',nowMonth(),'rdog','Our dachshund')}</span></div><ul class="grid">`+R.map(r=>U.includes(r.id)
     ?`<li><a href="#${r.id}">${dsvg(r)}<div class="mo">${r.ko} ${esc(r.m)}</div><div class="dn">${esc(r.dish)} <span class="ko">${r.han}</span></div></a></li>`
     :`<li><a href="#${r.id}" class="lk" aria-label="${esc(r.m)}: locked">${dsvg(r)}<span class="pad">${PAD}</span><div class="mo">${r.ko} ${esc(r.m)}</div><div class="dn">Locked</div></a></li>`).join('')+'</ul>';
   app.querySelector('.rdog').dataset.manual=1;wirePals(app);setupHome(n);
