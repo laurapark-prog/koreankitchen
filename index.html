@@ -197,11 +197,13 @@ const dsvg=r=>r.svg.replace('<svg ','<svg class="d" ');
 function index(){
   document.title='2027 at Cafe Laur';
   const n=R.filter(r=>U.includes(r.id)).length;
-  app.innerHTML=`<p class="sub" style="margin-top:8px">Hi Matt! Your table at Cafe Laur is booked for 2027 :) On the menu: twelve of my favorite Korean dishes, one month at a time. Bap Appétit!!</p><div class="prog"><span>${n} of 12 unlocked</span><span class="barw"><span class="bar"><i style="width:${n/12*100}%"></i></span>${palHTML('dog',nowMonth(),'rdog','Our dachshund')}</span></div><ul class="grid">`+R.map(r=>U.includes(r.id)
+  app.innerHTML=`<p class="sub hello" style="margin-top:-6px">Hi Matt! Your table at Cafe Laur is booked for 2027 :) On the menu: twelve of my favorite Korean dishes, one month at a time. Bap Appétit!!</p><div class="prog"><span>${n} of 12 unlocked</span><span class="barw"><span class="bar"><i style="width:${n/12*100}%"></i></span>${palHTML('dog',nowMonth(),'rdog','Our dachshund')}</span></div><ul class="grid">`+R.map(r=>U.includes(r.id)
     ?`<li><a href="#${r.id}">${dsvg(r)}<div class="mo">${r.ko} ${esc(r.m)}</div><div class="dn">${esc(r.dish)} <span class="ko">${r.han}</span></div></a></li>`
     :`<li><a href="#${r.id}" class="lk" aria-label="${esc(r.m)}: locked">${dsvg(r)}<span class="pad">${PAD}</span><div class="mo">${r.ko} ${esc(r.m)}</div><div class="dn">Locked</div></a></li>`).join('')+'</ul>';
-  app.querySelector('.rdog').dataset.manual=1;wirePals(app);setupHome(n);
+  app.querySelector('.rdog').dataset.manual=1;wirePals(app);setupHome(n);alignHello();
 }
+function alignHello(){const t=document.querySelector('header b'),hl=app.querySelector('.hello');if(!t||!hl)return;hl.style.marginLeft=Math.max(0,t.getBoundingClientRect().left-app.getBoundingClientRect().left-18)+'px'}
+addEventListener('resize',()=>{if(app.querySelector('.hello'))alignHello()});
 function lockedView(i){
   const r=R[i];document.title=r.m+' · locked';
   app.innerHTML=`<section class="locked"><span class="lkwrap">${dsvg(r)}${palHTML('dog',i,'ldog')}${palHTML('pen',i,'lpen')}</span><p class="mo2">${r.ko} ${esc(r.m)}</p><h1 style="font-size:34px">This month is still a surprise</h1><p class="sub">Scan the QR code on the ${esc(r.m)} page of the calendar to unlock it.</p><nav class="nav" style="justify-content:center"><a href="#">All months</a></nav></section>`;
